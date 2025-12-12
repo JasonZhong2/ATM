@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+
+{% block title %}余额查询{% endblock %}
+
+{% block content %}
+<div class="balance">
+    <h2>账户余额查询</h2>
+    <div class="balance-info">
+        <p><strong>当前余额:</strong> ${{ balance | round(2) }}</p>
+    </div>
+    <div class="actions">
+        <a href="{{ url_for('dashboard') }}" class="btn">返回首页</a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block title %}账户概览{% endblock %}
+
+{% block content %}
+<div class="dashboard">
+    <h2>账户概览</h2>
+    <div class="account-info">
+        <p><strong>账户余额:</strong> ${{ account.balance | round(2) }}</p>
+    </div>
+    
+    <div class="actions">
+        <a href="{{ url_for('deposit') }}" class="btn">存款</a>
+        <a href="{{ url_for('withdraw') }}" class="btn">取款</a>
+        <a href="{{ url_for('transfer') }}" class="btn">转账</a>
+        <a href="{{ url_for('transactions') }}" class="btn">交易记录</a>
+    </div>
+</div>
+{% endblock %}

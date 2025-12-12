@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %}用户登录{% endblock %}
+
+{% block content %}
+<div class="login-form">
+    <h2>银行卡登录</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="card_number">银行卡号:</label>
+            <input type="text" id="card_number" name="card_number" required>
+        </div>
+        <div class="form-group">
+            <label for="pin">PIN码:</label>
+            <input type="password" id="pin" name="pin" required>
+        </div>
+        <button type="submit">登录</button>
+    </form>
+</div>
+{% endblock %}

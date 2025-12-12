@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}取款操作{% endblock %}
+
+{% block content %}
+<div class="operation-form">
+    <h2>取款</h2>
+    <form method="POST">
+        <div class="form-group">
+            <label for="amount">取款金额:</label>
+            <input type="number" id="amount" name="amount" step="0.01" min="0.01" required>
+        </div>
+        <button type="submit">确认取款</button>
+        <a href="{{ url_for('dashboard') }}" class="btn cancel">取消</a>
+    </form>
+</div>
+{% endblock %}

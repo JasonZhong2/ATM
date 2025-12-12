@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}交易记录{% endblock %}
+
+{% block content %}
+<div class="transactions">
+    <h2>交易记录</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>时间</th>
+                <th>类型</th>
+                <th>金额</th>
+                <th>对方账户</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for transaction in transactions %}
+            <tr>
+                <td>{{ transaction.timestamp }}</td>
+                <td>
+                    {% if transaction.type == 'deposit' %}存款
+                    {% elif transaction.type == 'withdraw' %}取款
+                    {% elif transaction.type == 'transfer_in' %}转入
+                    {% elif transaction.type == 'transfer_out' %}转出
+                    {% endif %}
+                </td>
+                <td>${{ transaction.amount | round(2) }}</td>
+                <td>{{ transaction.target_account or '--' }}</td>
+            </tr>
+            {% else %}
+            <tr>
+                <td colspan="4">暂无交易记录</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a href="{{ url_for('dashboard') }}" class="btn">返回首页</a>
+</div>
+{% endblock %}
